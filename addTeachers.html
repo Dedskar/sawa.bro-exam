@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    display:flex;
+    background:#f4f7fb;
+}
+
+.sidebar{
+    width:260px;
+    height:100vh;
+    background:linear-gradient(180deg,#1e2a5a,#111c3f);
+    color:white;
+    padding:30px 20px;
+    position:fixed;
+}
+
+.rasm{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.rasm img{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    margin-bottom:10px;
+}
+
+.rasm h3{
+    font-weight:500;
+}
+
+.menu{
+    list-style:none;
+}
+
+.menu li{
+    margin:15px 0;
+}
+
+.menu a{
+    text-decoration:none;
+    color:#cfd8ff;
+    padding:12px 15px;
+    display:block;
+    border-radius:8px;
+    transition:0.3s;
+}
+
+.menu a:hover{
+    background:#4c6fff;
+    color:white;
+    transform:translateX(5px);
+}
+
+.main{
+    margin-left:260px;
+    padding:40px;
+    width:100%;
+}
+
+.bosh1{
+    display:flex;
+    justify-content:space-between;
+    
+}
+.bosh{
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:40px;
+}
+
+.bosh p{
+    font-size:15px;
+    margin-bottom:20px;
+    margin-left:30px;
+    color: #777;
+
+}
+.bosh3{
+    margin-left: 68vw;
+}
+.bosh3 button{
+    width: 150px;
+    height: 50px;
+    padding:10px 20px;
+    border:none;
+    background:#f4f7fb;
+    color:rgb(0, 0, 0);
+    border-radius:6px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.bosh3 button:hover{
+    background:#dadadc;
+}
+.bosh2{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:40px;
+    gap:58vw;
+}
+
+.bosh2 button{
+    width: 150px;
+    height: 50px;
+    padding:10px 20px;
+    border:none;
+    background:#006eff;
+    color:rgb(229, 229, 229);
+    border-radius:6px;
+    cursor:pointer;
+    transition:0.3s;
+}
+.bosh2 button:hover{
+    background:#0000ff;
+}
+
+
+
+.item{
+    display:flex;
+    align-items:center;
+    padding:20px;
+    border-radius:12px;
+    transition:0.3s;
+    cursor:pointer;
+}
+
+.item:hover{
+    background:#f0f4ff;
+    transform:scale(1.02);
+}
+
+.icon{
+    width:50px;
+    height:50px;
+    border-radius:12px;
+    background:#4c6fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:20px;
+    margin-right:20px;
+}
+
+.item h4{
+    margin-bottom:5px;
+    font-weight:500;
+}
+
+.item p{
+    font-size:14px;
+    color:#777;
+}
+
+form {
+        width: 100%;
+        display: flex;
+        margin-bottom: 20px;
+        margin-left: 1vw;
+        gap: 20px 40px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+label {
+        display: block;
+        margin-bottom: 8px;
+        color: #555;
+        font-size: 14px;
+    }
+
+    select {
+        width: 30vw;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 14px;
+        background-color: #fff;
+        cursor: pointer;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    select:focus {
+        border-color: #4f46e5;
+        box-shadow: 0 0 0 2px rgba(79,70,229,0.1);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="password"] {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 14px;
+        background-color: #fff;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="tel"]:focus,
+    input[type="password"]:focus {
+        border-color: #4f46e5;
+        box-shadow: 0 0 0 2px rgba(79,70,229,0.1);
+    }
+
+@media(max-width:900px){
+    .sidebar{
+        width:200px;
+    }
+    .main{
+        margin-left:200px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="rasm">
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxAQDxIQEBAPEg8QEBAQEBASEBAPDQ8QFRUWFhYSExMYHCggGBonGxMTITEhJSkrLi4uGB8zODMtNygtLisBCgoKBQUFDgUFDisZExkrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrK//AABEIASwAqAMBIgACEQEDEQH/xAAbAAEAAgMBAQAAAAAAAAAAAAAABQYBAwQCB//EADcQAAIBAgQDBQYEBgMAAAAAAAABAgMRBAUSITFBUQYTImGhMkJxgbHBUoKR8BQjYnLR4RUkov/EABQBAQAAAAAAAAAAAAAAAAAAAAD/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwD4aAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZAwAAAAAAAAAAAAAAAAAAAAAAAAAAABlAYB6UTLSA8A9SS5O55AAAAAAAAAAAAAAAAAAAAAABtw6Wre+yb4X3S29TWd+UYXvKkV/d16cANU6sNEYxjdpeKTVnfpxOWR206zS7vS3JXio7tuTb5dUecxwNWlK1SDi2rrmmuF0wOM9qfVJ/vyPKRgDooYZz9m3zcV9WaZwadnxXzO/s+/wDs01pUlJ2aaurW4nR2ooxhW8KSTXBbICGAAAAAAAAAAAAAAAAAAAs/ZqkqadaXswpt+W7/ANL9Sslnp05VKVLDw99d5Va4qEdkvQDxluWyxTqVk3TU5tJxbW3P1SOTPqOIT01ZOcYbQk1G+nhyLVhbYeCguCILPsw1x0/tgVltmDNjuy3B65q/DoBL9j8ubn38ltG6j5t8WcfaxWxD6W2Ltg6KhTSXJFJ7Uu9ZPyYEKAAAAAAAAAAAAAAAAAAMovPZOF1KfPTTin5KN/rJlFLx2OqXptea+lvsBKZvh7wbXQomNpO/wPpFeN4tFMzahpk0BA6SRyjERhNX6oj66saEwPqkJxdNNcGtj5/2kmnW25Fn7M4iMcHCdSaS1TV5PZeLm2V/tXQtiW1wkk10AggZMAAAAAAAAAAAAAAAAAZRZuxde0pwvyTRWUSfZyvoxMOk3pfz4etgPorexXc6obtk/FnLisNrA+f4ynY0QoyfBMu0shTN3/DQS2W4EL2dwTacKzToPd03w1fiT5G3Ps2oxj3dFQc14dWiLUIrbTHYzmOJhRfdrxT4NJ+CH9z+xASw6nCtVul3coRSS2lqcuD/ACgcTZgAADJgAAAAAAAAAAAAAAGynUaaa2cWmvinc1gD6bgsQqkIzXCUU/1OuKKd2TzHjRk+sofdFtp1LgbJTSV27Ig83z6EaUlSlefs3/D5ktWgpKz4Fcx2RRjV7yO8ZPxxvZLzX+AKzOs9/Pi+b57kjhaE5YOUYQk3VxFNQSV76VK7fldjNsvhBOUOTaa5rpbrtxJd3pZZDS7SknK62e7b+4FZzRRVaajulK1+Ta4+tzkMswBkwZDAwAAAAAAAAAAAAAAAD3SqOMlKLs07p+ZdclzZVY9Jr2o/deRRzZQrShJSi2muYH0tVDmxE2ROTZ5GpaM/DP0fwJ6FNMCrZioSejeMpSUVbhdtLh+h2dqakaVCFCPuqKW/BJWOzF5dfFUJW8Klqf5VdeqRX+1NXVV1e620ujtswIMAAADAAAAAAAAAAAAAAAAAAAAZTLBkvaJwtCtdx4KfvR+PVFeMxTbsuL2XxA+hZhj0sPOtBp+HTGS3V5ef74FEq4lyhGD4Qc2uviabLNndNUMHToLileXnLi/VsqQGAZAGAAAAAAAAAAAAAAAAAAAAAAk+zuG7zE00/Zi9cvhHf62I0s+SYaVGjKpp8dZWjdxjpprnv1+yA5u1GKcqmnoQLJLHYWpKblKVJXfOrDb1Of8AhIr2q1JfDXN+iA5TBur04L2ZuX5HFfU0gAAAAAAAAAAAAAAAAAAAAAHflWFU9c5K8KUVJr8Um7Rj8LmjF4mdSTcm35cvkTmQ4Vyw1V86l0vy2a9WzsoZbDDUHVlFOfnuogVSGGm+EJv4RbPawVT8DXm7RX6s9YvHVKkm3OVuSvZL5HM23xA6oYSPv1YR8l/Ml+i29TTVcPdUmusmvojUAAAAAAAAAAAAAAAAAAAAAG3DQ1TiurX6cwLjkUdFGEedr/N7v6mO01f+UqS4t+Kx5wc7f4NPcutVV+F9wI9ZK+71vaNr35sg5LcuvajFd3RVNcZLh0RSQAAAAAAAAAAAAAAAAAAAAAAdmWx8V+hxkhgI7fECbpS2O/C1I04ucv2yOpO0SPzXGe6uQGnOse6s2yMMtmAAAAAAAAAAAAAAAAAAAAAAASOElYj0dFOdgJHEYq0bERUnd3PVaq5M1AAAAAAAAAAAAAAAAAAAAAAAAAZQuYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAkcBlM69OUqXilCTUqaT1JaJTi11volG3XT1RHG/CYupSeqnJxl4d1/TKM1/6hF/ICSzTIu4pqo6sZRk5Qhpi7TqQqThNJ8EkoXvz1Ky42Ed/HVdHd65d3pUNF/DpU5TSt5SnJ3/qfUAf/9k=" alt="">
+        <h3>Sawa Aleksandr</h3>
+        <hr style="margin-top: 20px; color: #777;">
+    </div>
+
+    <ul class="menu">
+        <li><a href="Dashboard.html">🏠 Dashboard</a></li>
+        <li><a href="Teachers.html">🏠 Teachers</a></li>
+        <li><a href="#">🧑🏻‍🎓Students</a></li>
+        <li><a href="#">🏛️ Billing</a></li>
+        <li><a href="#">⚙️Settings and profile</a></li>
+        <li><a href="#">💲Exams</a></li>
+        <br><br>
+        <li><a href="#">🏦 Features</a></li>
+    </ul>
+</div>
+
+<div class="main">
+<div class="bosh1">
+    <div class="bosh">
+       <div class="bosh3"> <a href="SignUp.html"><button>Log out</button></a></div>
+        <div class="bosh2">
+            <h2 style="font-size: 1.4vw; font-weight: 500; margin-left: 1vw; font-family: Arial, Helvetica, sans-serif; color: #505050;">Add Teachers</h2>
+          <a href="Teachers.html"><button id="Save" type="submit" value="Save" >Save</button></a>
+        </div>
+</div>
+</div>
+ <div class="card">
+    <form action="addTeachers.html">
+       <div><label for="name">Full Name</label>
+        <input type="text" id="FullName" name="FullName" placeholder="Full Name" required><br><br>
+        
+        <label for="email">Email address</label>
+        <input type="email" id="Emailaddress" name="Emailaddress" placeholder="Email address" required><br><br>
+        <label for="Subject">Subject</label>
+        <select id="Subject" name="Subject" placeholder="Subject" required><br><br>
+        <option value="">Subject</option>
+        <option value="1">Math</option>
+        <option value="2">Physics</option>
+        <option value="3">Chemistry</option>
+    </select>
+       <br><br>
+        <label for="About">About</label>
+        <textarea id="About" name="About" placeholder="About" required></textarea><br><br>
+        </div>
+        <div>
+        <label for="class">Class</label>
+         <select id="Class" name="Class" placeholder="Class" required><br><br>
+        <option value="">Class</option>
+        <option value="1">Class 1</option>
+        <option value="2">Class 2</option>
+        <option value="3">Class 3</option>
+        <option value="4">Class 4</option>
+        <option value="5">Class 5</option>
+        <option value="6">Class 6</option>
+        <option value="7">Class 7</option>
+        <option value="8">Class 8</option>
+        <option value="9">Class 9</option>
+        <option value="10">Class 10</option>
+    </select>
+      <br><br>
+       <label for="gender">Gender:</label>
+        <select id="Gender" name="Gender" placeholder="Gender" required><br><br>
+        <option value="">Gender</option>
+        <option value="1">Male</option>
+        <option value="2">Female</option>
+    </select>
+    <br><br>
+    <label for="age">Age</label>
+        <input type="number" id="Age" name="Age" placeholder="Age" required style="width: 30vw; height: 3vw;" ><br><br>
+<br>
+        <label for="file">Import Img</label>
+        <input type="file" id="file" name="file" required style="width: 30vw; height: 3vw;" placeholder="Import Img" ><br><br>
+        </div>
+        </form>
+    </div>
+
+
+    <script>
+        document.getElementById('Save').addEventListener('click', function(e) {
+            e.preventDefault();
+            console.log("1. 'Save' tugmasi bosildi.");
+
+            const fullName = document.getElementById('FullName').value.trim();
+            const email = document.getElementById('Emailaddress').value.trim();
+            const subject = document.getElementById('Subject');
+            const subjectText = subject.options[subject.selectedIndex].text;
+            const cls = document.getElementById('Class');
+            const classText = cls.options[cls.selectedIndex].text;
+            const gender = document.getElementById('Gender');
+            const genderText = gender.options[gender.selectedIndex].text;
+            const age = document.getElementById('Age').value;
+            const about = document.getElementById('About').value.trim();
+            const fileInput = document.getElementById('file');
+            const file = fileInput.files[0];
+            console.log("2. Forma ma'lumotlari o'qildi:", { fullName, email, subjectText, classText, genderText, age, file });
+
+            if (!fullName || !email || !subject.value || !cls.value || !gender.value || !age || !file) {
+                console.error("XATO: Barcha maydonlar to'ldirilmagan yoki rasm tanlanmagan.");
+                alert('Iltimos, barcha maydonlarni to\'ldiring va rasm tanlang!');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const imgDataUrl = event.target.result;
+                console.log("3. Rasm ma'lumotlar URL'iga o'girildi.");
+
+                const teacher = { fullName, email, subject: subjectText, class: classText, gender: genderText, age, about, image: imgDataUrl };
+                console.log("4. Yangi o'qituvchi obyekti yaratildi:", teacher);
+
+                try {
+                    const teachers = JSON.parse(localStorage.getItem('teachers') || '[]');
+                    console.log("5. localStorage'dan eski ro'yxat olindi:", teachers);
+
+                    teachers.push(teacher);
+                    console.log("6. Yangi o'qituvchi ro'yxatga qo'shildi:", teachers);
+
+                    localStorage.setItem('teachers', JSON.stringify(teachers));
+                    console.log("7. Yangilangan ro'yxat localStorage'ga saqlandi.");
+
+                    alert('O\'qituvchi muvaffaqiyatli saqlandi!');
+                    
+                    console.log("8. Teachers.html sahifasiga yo'naltirilmoqda...");
+                    window.location.href = 'Teachers.html';
+                } catch (error) {
+                    console.error("XATO: localStorage bilan ishlashda muammo yuzaga keldi:", error);
+                    alert("Xatolik yuz berdi! Ma'lumotlarni saqlab bo'lmadi. Iltimos, brauzer konsolini tekshiring.");
+                }
+            };
+
+            reader.onerror = function(error) {
+                console.error("XATO: Rasmni o'qishda muammo:", error);
+                alert("Rasmni o'qishda xatolik yuz berdi!");
+            };
+
+            reader.readAsDataURL(file);
+        });
+    </script>
+</body>
+</html>

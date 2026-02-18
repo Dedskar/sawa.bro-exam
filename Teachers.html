@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    display:flex;
+    background:#f4f7fb;
+}
+
+.sidebar{
+    width:260px;
+    height:100vh;
+    background:linear-gradient(180deg,#1e2a5a,#111c3f);
+    color:white;
+    padding:30px 20px;
+    position:fixed;
+}
+
+.rasm{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.rasm img{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    margin-bottom:10px;
+}
+
+.rasm h3{
+    font-weight:500;
+}
+
+.menu{
+    list-style:none;
+}
+
+.menu li{
+    margin:15px 0;
+}
+
+.menu a{
+    text-decoration:none;
+    color:#cfd8ff;
+    padding:12px 15px;
+    display:block;
+    border-radius:8px;
+    transition:0.3s;
+}
+
+.menu a:hover{
+    background:#4c6fff;
+    color:white;
+    transform:translateX(5px);
+}
+
+.main{
+    margin-left:260px;
+    padding:40px;
+    width:100%;
+}
+
+.bosh1{
+    display:flex;
+    justify-content:space-between;
+    
+}
+.bosh{
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:40px;
+}
+
+.bosh p{
+    font-size:15px;
+    margin-bottom:20px;
+    margin-left:30px;
+    color: #777;
+
+}
+.bosh3{
+    margin-left: 68vw;
+}
+.bosh3 button{
+    width: 150px;
+    height: 50px;
+    padding:10px 20px;
+    border:none;
+    background:#f4f7fb;
+    color:rgb(0, 0, 0);
+    border-radius:6px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.bosh3 button:hover{
+    background:#dadadc;
+}
+.bosh2{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:40px;
+    gap:60vw;
+}
+
+.bosh2 button{
+    width: 150px;
+    height: 50px;
+    padding:10px 20px;
+    border:none;
+    background:#006eff;
+    color:rgb(229, 229, 229);
+    border-radius:6px;
+    cursor:pointer;
+    transition:0.3s;
+}
+.bosh2 button:hover{
+    background:#0000ff;
+}
+.card{
+    height: 30%;
+    background:white;
+    border-radius:10px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    display:grid;
+    gap:25px;
+    margin-top:-40px;
+}
+.card input{
+    width: 100%;
+    height: 100%;
+    border:none;
+    background:#f4f7fb;
+    color:rgb(54, 54, 54);
+    border-radius:6px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.item{
+    display:flex;
+    align-items:center;
+    padding:20px;
+    border-radius:12px;
+    transition:0.3s;
+    cursor:pointer;
+}
+
+.item:hover{
+    background:#f0f4ff;
+    transform:scale(1.02);
+}
+
+.icon{
+    width:50px;
+    height:50px;
+    border-radius:12px;
+    background:#4c6fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:20px;
+    margin-right:20px;
+}
+
+.item h4{
+    margin-bottom:5px;
+    font-weight:500;
+}
+
+.item p{
+    font-size:14px;
+    color:#777;
+}
+
+@media(max-width:900px){
+    .sidebar{
+        width:200px;
+    }
+    .main{
+        margin-left:200px;
+    }
+}
+
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 1; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    overflow: auto; 
+    background-color: rgb(0,0,0); 
+    background-color: rgba(120, 119, 119, 0.4); 
+    padding-top: 60px;
+    
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 5% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 500px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close:hover, .close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="rasm">
+        <img src="data:image/jpeg;base64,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" alt="">
+        <h3>Sawa Aleksandr</h3>
+        <hr style="margin-top: 20px; color: #777;">
+    </div>
+
+    <ul class="menu">
+        <li><a href="Dashboard.html">🏠 Dashboard</a></li>
+        <li><a href="Teachers.html">🏠 Teachers</a></li>
+        <li><a href="#">🧑🏻‍🎓Students</a></li>
+        <li><a href="#">🏛️ Billing</a></li>
+        <li><a href="#">⚙️Settings and profile</a></li>
+        <li><a href="#">💲Exams</a></li>
+        <br><br>
+        <li><a href="#">🏦 Features</a></li>
+    </ul>
+</div>
+
+<div class="main">
+<div class="bosh1">
+    <div class="bosh">
+       <div class="bosh3"> <a href="SignUp.html"><button>Log out</button></a></div>
+        <div class="bosh2">
+            <h2 style="font-size: 1.5vw; font-weight: 500; margin-left: 1vw; font-family: Arial, Helvetica, sans-serif; color: #505050;">Teachers</h2>
+          <a href="addTeachers.html"><button id="addTeacher" type="submit" value="addTeacher" >Add teacher</button></a>
+        </div>
+</div>
+</div>
+ <div class="card">
+    <form>
+       <input type="search" id="search" name="search" placeholder="      🔍Search for a teacher by name or email">
+        </form>
+    </div>
+
+    <div class="card" style="margin-top: 20px; padding: 20px; overflow-x:auto;">
+        <table id="teachersTable" style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="background-color: #f2f2f2;">
+                    <th style="padding: 12px; text-align: left; border-bottom: 1px solid #ddd;">Image</th>
+                    <th style="padding: 12px; text-align: left; border-bottom: 1px solid #ddd;">Full Name</th>
+                    <th style="padding: 12px; text-align: left; border-bottom: 1px solid #ddd;">Email</th>
+                    <th style="padding: 12px; text-align: left; border-bottom: 1px solid #ddd;">Subject</th>
+                    <th style="padding: 12px; text-align: left; border-bottom: 1px solid #ddd;">Class</th>
+                    <th style="padding: 12px; text-align: left; border-bottom: 1px solid #ddd;">Gender</th>
+                    <th style="padding: 12px; text-align: left; border-bottom: 1px solid #ddd;">Age</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+        <p id="no-teachers" style="color:#777; text-align:center; margin-top:20px; display:none;">Hech narsa topilmadi</p>
+    </div>
+
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script>
+        function renderTeachers(filter = '') {
+            const teachers = JSON.parse(localStorage.getItem('teachers') || '[]');
+            const tableBody = document.querySelector('#teachersTable tbody');
+            const noTeachersMessage = document.getElementById('no-teachers');
+            const table = document.getElementById('teachersTable');
+            const query = filter.toLowerCase();
+
+            const filtered = teachers.filter(t =>
+                (t.fullName && t.fullName.toLowerCase().includes(query)) ||
+                (t.email && t.email.toLowerCase().includes(query))
+            );
+
+            tableBody.innerHTML = '';
+
+            if (filtered.length === 0) {
+                noTeachersMessage.style.display = 'block';
+                table.style.display = 'none';
+            } else {
+                noTeachersMessage.style.display = 'none';
+                table.style.display = '';
+                filtered.forEach(t => {
+                    const row = `
+                        <tr onclick="showDetails('${t.email}')" style="cursor: pointer;">
+                            <td style="padding: 12px; text-align: left; border-bottom: 1px solid #ddd;"><img src="${t.image || ''}" alt="${t.fullName}" style="width: 40px; height: 40px; border-radius: 50%;"></td>
+                            <td style="padding: 12px; text-align: left; border-bottom: 1px solid #ddd;">${t.fullName || ''}</td>
+                            <td style="padding: 12px; text-align: left; border-bottom: 1px solid #ddd;">${t.email || ''}</td>
+                            <td style="padding: 12px; text-align: left; border-bottom: 1px solid #ddd;">${t.subject || ''}</td>
+                            <td style="padding: 12px; text-align: left; border-bottom: 1px solid #ddd;">${t.class || ''}</td>
+                            <td style="padding: 12px; text-align: left; border-bottom: 1px solid #ddd;">${t.gender || ''}</td>
+                            <td style="padding: 12px; text-align: left; border-bottom: 1px solid #ddd;">${t.age || ''}</td>
+                        </tr>
+                    `;
+                    tableBody.innerHTML += row;
+                });
+            }
+        }
+
+        function showDetails(email) {
+            const modal = document.getElementById("myModal");
+            const modalBody = document.getElementById("modal-body");
+            const span = document.getElementsByClassName("close")[0];
+
+            function displayTeacherFromLocalStorage(email) {
+                const teachers = JSON.parse(localStorage.getItem('teachers') || '[]');
+                const teacher = teachers.find(t => t.email === email);
+                if (teacher) {
+                    modalBody.innerHTML = `<p><strong>Name:</strong> ${teacher.fullName}</p>
+                                           <p><strong>Email:</strong> ${teacher.email}</p>
+                                           <p><strong>Subject:</strong> ${teacher.subject}</p>
+                                           <p><strong>Class:</strong> ${teacher.class}</p>
+                                           <p><strong>Gender:</strong> ${teacher.gender}</p>
+                                           <p><strong>Age:</strong> ${teacher.age}</p>`;
+                    modal.style.display = "block";
+                } else {
+                    modalBody.innerHTML = "<p>Ma'lumot topilmadi</p>";
+                    modal.style.display = "block";
+                }
+            }
+
+            fetch('users (5).json')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error("Network response was not ok");
+                    }
+                    return response.json();
+                })
+                .then(users => {
+                    const user = users.find(u => u.email === email);
+                    if (user) {
+                        modalBody.innerHTML = `<p><strong>Name:</strong> ${user.name}</p>
+                                               <p><strong>Username:</strong> ${user.username}</p>
+                                               <p><strong>Phone:</strong> ${user.phone}</p>
+                                               <p><strong>Website:</strong> ${user.website}</p>
+                                               <p><strong>Company:</strong> ${user.company.name}</p>`;
+                        modal.style.display = "block";
+                    } else {
+                        displayTeacherFromLocalStorage(email);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching user data:', error);
+                    displayTeacherFromLocalStorage(email);
+                });
+
+            span.onclick = function() {
+                modal.style.display = "none";
+            }
+
+            window.onclick = function(event) {
+                if (event.target == modal) {
+                    modal.style.display = "none";
+                }
+            }
+        }
+
+        document.getElementById('search').addEventListener('input', function() {
+            renderTeachers(this.value);
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            renderTeachers();
+        });
+    </script>
+</body>
+</html>

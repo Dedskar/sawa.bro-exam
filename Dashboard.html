@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    display:flex;
+    background:#f4f7fb;
+}
+
+.sidebar{
+    width:260px;
+    height:100vh;
+    background:linear-gradient(180deg,#1e2a5a,#111c3f);
+    color:white;
+    padding:30px 20px;
+    position:fixed;
+}
+
+.rasm{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.rasm img{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    margin-bottom:10px;
+}
+
+.rasm h3{
+    font-weight:500;
+}
+
+.menu{
+    list-style:none;
+}
+
+.menu li{
+    margin:15px 0;
+}
+
+.menu a{
+    text-decoration:none;
+    color:#cfd8ff;
+    padding:12px 15px;
+    display:block;
+    border-radius:8px;
+    transition:0.3s;
+}
+
+.menu a:hover{
+    background:#4c6fff;
+    color:white;
+    transform:translateX(5px);
+}
+
+.main{
+    margin-left:260px;
+    padding:40px;
+    width:100%;
+}
+
+.bosh1{
+    display:flex;
+    justify-content:space-between;
+    
+}
+.bosh{
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:40px;
+}
+
+.bosh p{
+    font-size:15px;
+    margin-bottom:20px;
+    margin-left:30px;
+    color: #777;
+
+}
+.bosh1 button{
+    width: 200px;
+    height: 50px;
+    padding:10px 20px;
+    border:none;
+    background:#4c6fff;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.bosh1 button:hover{
+    background:#2f4fff;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:16px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    display:grid;
+    gap:25px;
+}
+
+.item{
+    display:flex;
+    align-items:center;
+    padding:20px;
+    border-radius:12px;
+    transition:0.3s;
+    cursor:pointer;
+}
+
+.item:hover{
+    background:#f0f4ff;
+    transform:scale(1.02);
+}
+
+.icon{
+    width:50px;
+    height:50px;
+    border-radius:12px;
+    background:#4c6fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:20px;
+    margin-right:20px;
+}
+
+.item h4{
+    margin-bottom:5px;
+    font-weight:500;
+}
+
+.item p{
+    font-size:14px;
+    color:#777;
+}
+
+@media(max-width:900px){
+    .sidebar{
+        width:200px;
+    }
+    .main{
+        margin-left:200px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="rasm">
+        <img src="data:image/jpeg;base64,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" alt="">
+        <h3>Sawa Aleksandr</h3>
+        <hr style="margin-top: 20px; color: #777;">
+    </div>
+
+    <ul class="menu">
+        <li><a href="Dashboard.html">🏠 Dashboard</a></li>
+        <li><a href="Teachers.html">🏠 Teachers</a></li>
+        <li><a href="#">🧑🏻‍🎓Students</a></li>
+        <li><a href="#">🏛️ Billing</a></li>
+        <li><a href="#">⚙️Settings and profile</a></li>
+        <li><a href="#">💲Exams</a></li>
+        <br><br>
+        <li><a href="#">🏦 Features</a></li>
+    </ul>
+</div>
+
+<div class="main">
+<div class="bosh1">
+    <div class="bosh">
+        <p>Learn  how to launch faster <br> watch our webinar for tips from our experts and get a limited time offer.</p><br>
+        <h1 style="color:#4a4a4a; margin-left: 25px;" >Welcome to your dashboard, Udemy school</h1>
+        <a href="Uyo/school/@teachable.com" aria-placeholder="none" style="color:#4a4a4a; font-size:18px;">Uyo/school/@teachable.com</a>
+    </div>
+    <a href="SignUp.html"><button>Log out</button></a>
+</div>
+    <div class="card">
+
+        <div class="item">
+            <div class="icon">👤</div>
+            <div>
+                <h4>Add other admins</h4>
+                <p>Create rich course content and coaching products for your students. <br> When you give them a pricing plan, they'll appear on your site!</p>
+            </div>
+        </div>
+
+        <div class="item">
+            <div class="icon">🏫</div>
+            <div>
+                <h4>Add classes</h4>
+                <p>Create rich course content and coaching products for your students. <br> When you give them a pricing plan, they'll appear on your site!</p>
+            </div>
+        </div>
+
+        <div class="item">
+            <div class="icon">🎓</div>
+            <div>
+                <h4>Add students</h4>
+                <p>Create rich course content and coaching products for your students. <br> When you give them a pricing plan, they'll appear on your site!</p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
